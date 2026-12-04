@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+    <meta name="description" content="A personal movie library to upload, watch, and keep movies for later.">
+    <title>Reelhouse — your movie library</title>
+    <link rel="stylesheet" href="my style.css">
+    <script src="my auth config.js"></script>
+    <script src="my app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#discover" aria-label="Reelhouse home">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>reelhouse</span>
+            </a>
+
+            <p class="nav-label">YOUR SPACE</p>
+            <nav class="navigation">
+                <button class="nav-link active" type="button" data-view="discover" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">⌂</span> Discover
+                </button>
+                <button class="nav-link" type="button" data-view="library">
+                    <span class="nav-icon" aria-hidden="true">▤</span> My library
+                    <span class="nav-count" id="libraryNavCount">0</span>
+                </button>
+                <button class="nav-link" type="button" data-view="watch-later">
+                    <span class="nav-icon" aria-hidden="true">♡</span> Watch later
+                    <span class="nav-count" id="watchLaterNavCount">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+            <div class="storage-note">
+                <span class="storage-icon" aria-hidden="true">⌂</span>
+                <strong>On this device</strong>
+                <p>Your movies stay in this browser. Online sharing is coming when a cloud library is connected.</p>
+            </div>
+            <div class="sidebar-footer"><span class="status-dot"></span> PERSONAL LIBRARY</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb"><span>Reelhouse</span><span aria-hidden="true">/</span><strong id="breadcrumbCurrent">Discover</strong></div>
+                <div class="topbar-actions">
+                    <span class="device-label"><span class="status-dot"></span> Saved on this device</span>
+                    <button class="account-trigger" type="button" data-open-account>
+                        <span id="accountTriggerText">Create account</span><span class="account-optional" id="accountOptional">optional</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <section class="view-pane" id="discoverView" aria-labelledby="page-title">
+                    <section class="hero">
+                        <div class="hero-art" aria-hidden="true">
+                            <div class="hero-orbit orbit-one"></div>
+                            <div class="hero-orbit orbit-two"></div>
+                            <div class="hero-screen"><span>RH</span></div>
+                            <div class="hero-spark spark-one"></div>
+                            <div class="hero-spark spark-two"></div>
+                        </div>
+                        <div class="hero-copy">
+                            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL CINEMA</p>
+                            <h1 id="page-title">Every story<br>has a <em>home.</em></h1>
+                            <p class="hero-description">Bring your favorite films together. Upload a movie, press play, and keep the ones you love close.</p>
+                            <div class="hero-actions">
+                                <button class="button button-primary" type="button" data-open-upload><span aria-hidden="true">＋</span> Add a movie</button>
+                                <button class="button button-quiet" type="button" data-go-view="library">Explore library <span aria-hidden="true">→</span></button>
+                            </div>
+                        </div>
+                        <div class="hero-caption"><span class="caption-rule"></span> YOUR STORIES, ALL IN ONE PLACE</div>
+                    </section>
+
+                    <section class="library-section" aria-labelledby="collection-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">THE GOOD STUFF</p>
+                                <h2 id="collection-title">Your collection <span class="heading-count" id="collectionCount">0</span></h2>
+                            </div>
+                            <div class="collection-tools">
+                                <label class="search-box">
+                                    <span aria-hidden="true">⌕</span>
+                                    <input id="movieSearch" type="search" placeholder="Find a movie..." autocomplete="off" aria-label="Search movies">
+                                    <kbd>/</kbd>
+                                </label>
+                                <button class="button button-outline" type="button" data-open-upload><span aria-hidden="true">＋</span> Upload</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-row" id="filterRow" aria-label="Filter movies by genre">
+                            <button class="filter-chip active" type="button" data-genre="All">All movies <span id="allFilterCount">0</span></button>
+                            <button class="filter-chip" type="button" data-genre="Drama">Drama</button>
+                            <button class="filter-chip" type="button" data-genre="Comedy">Comedy</button>
+                            <button class="filter-chip" type="button" data-genre="Documentary">Documentary</button>
+                            <button class="filter-chip" type="button" data-genre="Action">Action</button>
+                            <button class="filter-chip" type="button" data-genre="Other">Other</button>
+                        </div>
+
+                        <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-reel" aria-hidden="true"><span></span><span></span></div>
+                            <p class="eyebrow">A LITTLE QUIET IN HERE</p>
+                            <h3 id="emptyTitle">Your first movie is waiting.</h3>
+                            <p id="emptyDescription">Add a video from your device and it will be ready to watch in your personal library.</p>
+                            <button class="button button-primary" type="button" data-open-upload><span aria-hidden="true">＋</span> Upload your first movie</button>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="view-pane" id="libraryView" aria-labelledby="library-title" hidden>
+                    <div class="simple-heading">
+                        <p class="eyebrow">ALL YOUR FAVORITES</p>
+                        <h1 id="library-title">My library<span class="heading-period">.</span></h1>
+                        <p class="section-description">Every movie you've added, ready when you are.</p>
+                    </div>
+                    <div class="library-toolbar">
+                        <span class="library-total" id="libraryTotal">0 movies</span>
+                        <label class="search-box">
+                            <span aria-hidden="true">⌕</span>
+                            <input id="librarySearch" type="search" placeholder="Find a movie..." autocomplete="off" aria-label="Search your library">
+                        </label>
+                    </div>
+                    <div class="movie-grid" id="libraryGrid" aria-live="polite"></div>
+                    <div class="empty-state compact-empty" id="libraryEmpty" hidden>
+                        <div class="empty-reel" aria-hidden="true"><span></span><span></span></div>
+                        <h3>Your library is ready for its first movie.</h3>
+                        <p>Upload a video file to get started.</p>
+                        <button class="button button-primary" type="button" data-open-upload><span aria-hidden="true">＋</span> Upload a movie</button>
+                    </div>
+                </section>
+
+                <section class="view-pane" id="watchLaterView" aria-labelledby="watch-later-title" hidden>
+                    <div class="simple-heading">
+                        <p class="eyebrow">SAVE IT FOR A GOOD NIGHT</p>
+                        <h1 id="watch-later-title">Watch later<span class="heading-period">.</span></h1>
+                        <p class="section-description">The movies you saved for another time.</p>
+                    </div>
+                    <div class="library-toolbar"><span class="library-total" id="watchLaterTotal">0 movies saved</span></div>
+                    <div class="movie-grid" id="watchLaterGrid" aria-live="polite"></div>
+                    <div class="empty-state compact-empty" id="watchLaterEmpty" hidden>
+                        <div class="empty-reel heart-reel" aria-hidden="true">♡</div>
+                        <h3>Nothing on your watch list yet.</h3>
+                        <p>Tap the heart on any movie to save it for later.</p>
+                        <button class="button button-outline" type="button" data-go-view="discover">Browse your library</button>
+                    </div>
+                </section>
+
+                <footer class="page-footer"><span>REELHOUSE</span><span class="footer-divider">·</span> Your personal movie library</footer>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="modal upload-modal" id="uploadDialog" aria-labelledby="uploadTitle">
+        <form class="modal-content" id="uploadForm">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">ADD TO YOUR COLLECTION</p>
+                    <h2 id="uploadTitle">Bring a movie home<span class="heading-period">.</span></h2>
+                    <p class="modal-description">Choose a video you own or have permission to share. It stays in this browser.</p>
+                </div>
+                <button class="icon-button close-modal" type="button" data-close-dialog="uploadDialog" aria-label="Close upload dialog">×</button>
+            </div>
+            <label class="drop-zone" id="dropZone" for="movieFile">
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <strong id="fileName">Drop a video here or <span>browse files</span></strong>
+                <small>MP4, WebM, MOV, or another browser-supported format</small>
+                <input id="movieFile" name="movieFile" type="file" accept="video/*,.mkv,.avi,.mov,.mp4,.webm" required>
+            </label>
+            <div class="form-grid">
+                <label class="form-field form-full">
+                    <span>Movie title <b aria-hidden="true">*</b></span>
+                    <input id="movieTitle" name="title" type="text" maxlength="100" placeholder="Give your movie a name" required>
+                </label>
+                <label class="form-field">
+                    <span>Genre</span>
+                    <select id="movieGenre" name="genre">
+                        <option value="Drama">Drama</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Documentary">Documentary</option>
+                        <option value="Action">Action</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+                <label class="form-field">
+                    <span>Release year</span>
+                    <input id="movieYear" name="year" type="number" min="1888" max="2100" placeholder="e.g. 2024">
+                </label>
+                <label class="form-field form-full">
+                    <span>Description <small>(optional)</small></span>
+                    <textarea id="movieDescription" name="description" rows="3" maxlength="500" placeholder="What should you remember about this one?"></textarea>
+                </label>
+                <label class="form-field form-full">
+                    <span>Poster image <small>(optional)</small></span>
+                    <input id="posterFile" name="poster" type="file" accept="image/*">
+                </label>
+            </div>
+            <p class="form-error" id="uploadError" role="alert" hidden></p>
+            <div class="modal-actions">
+                <button class="button button-quiet" type="button" data-close-dialog="uploadDialog">Cancel</button>
+                <button class="button button-primary" id="saveMovieButton" type="submit">Add to my library <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal player-modal" id="playerDialog" aria-labelledby="playerTitle">
+        <div class="player-content">
+            <div class="player-heading">
+                <div>
+                    <p class="eyebrow">NOW PLAYING</p>
+                    <h2 id="playerTitle">Movie</h2>
+                </div>
+                <div class="player-actions">
+                    <a class="button button-outline download-button" id="downloadMovie" href="#" download>↓ <span>Download</span></a>
+                    <button class="icon-button close-modal" type="button" data-close-dialog="playerDialog" aria-label="Close player">×</button>
+                </div>
+            </div>
+            <video id="moviePlayer" controls playsinline></video>
+            <p class="player-note">Playback is available in this browser for movies stored in your library.</p>
+        </div>
+    </dialog>
+
+    <dialog class="modal account-modal" id="accountDialog" aria-labelledby="accountTitle">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACCOUNT, YOUR CALL</p>
+                    <h2 id="accountTitle">Join Reelhouse<span class="heading-period">.</span></h2>
+                    <p class="modal-description">An account is optional. You can keep watching as a guest.</p>
+                </div>
+                <button class="icon-button close-modal" type="button" data-close-dialog="accountDialog" aria-label="Close account dialog">×</button>
+            </div>
+
+            <div class="account-notice" id="authSetupNotice" role="status" aria-live="polite">
+                <strong id="authSetupTitle">Checking Supabase setup…</strong>
+                <p id="authSetupMessage">Authentication will be available when your Supabase project is configured.</p>
+            </div>
+
+            <div id="accountSignedOut">
+                <div class="auth-methods" role="group" aria-label="Choose an account method">
+                    <button class="auth-method active" type="button" data-auth-method="email" aria-pressed="true"><span aria-hidden="true">✉</span> Email</button>
+                    <button class="auth-method" type="button" data-auth-method="phone" aria-pressed="false"><span aria-hidden="true">⌕</span> Phone</button>
+                    <button class="auth-method" type="button" data-auth-method="google" aria-pressed="false"><span class="google-g" aria-hidden="true">G</span> Google</button>
+                </div>
+
+                <div class="email-mode-toggle" data-account-panel="email" role="group" aria-label="Email account action">
+                    <button class="active" type="button" data-email-mode="signup" aria-pressed="true">Create account</button>
+                    <button type="button" data-email-mode="signin" aria-pressed="false">Sign in</button>
+                </div>
+
+                <form class="account-panel" id="emailSignupForm" data-account-panel="email">
+                    <label class="form-field">
+                        <span>Email address</span>
+                        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required disabled>
+                    </label>
+                    <label class="form-field">
+                        <span>Password</span>
+                        <input id="emailPassword" type="password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required disabled>
+                    </label>
+                    <button class="button button-primary auth-submit" id="emailAuthSubmit" type="submit" disabled>Create account <span aria-hidden="true">→</span></button>
+                </form>
+
+                <form class="account-panel" id="phoneSignupForm" data-account-panel="phone" hidden>
+                    <label class="form-field">
+                        <span>Phone number</span>
+                        <input id="phoneNumber" type="tel" name="phone" autocomplete="tel" placeholder="+1 555 000 0000" required disabled>
+                    </label>
+                    <label class="form-field" id="phoneCodeField" hidden>
+                        <span>Verification code</span>
+                        <input id="phoneCode" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the code from your SMS" disabled>
+                    </label>
+                    <button class="button button-primary auth-submit" id="phoneAuthSubmit" type="submit" disabled>Send verification code <span aria-hidden="true">→</span></button>
+                    <button class="auth-resend" id="resendPhoneCode" type="button" hidden>Send another code</button>
+                </form>
+
+                <div class="account-panel google-panel" data-account-panel="google" hidden>
+                    <p>Use your Google account to create a Reelhouse profile or sign in.</p>
+                    <button class="button google-button" id="googleSignupButton" type="button" disabled><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>
+                </div>
+
+            </div>
+
+            <p class="account-feedback" id="accountFeedback" role="status" hidden></p>
+
+            <div class="account-session" id="accountSession" hidden>
+                <p class="session-label">SIGNED IN AS</p>
+                <strong id="signedInIdentity"></strong>
+                <p>Your movie files are still saved in this browser. Sign-in doesn’t sync or share the library yet.</p>
+                <button class="button button-outline auth-submit" id="signOutButton" type="button">Sign out</button>
+            </div>
+
+            <div class="guest-actions">
+                <span id="guestPrompt">Not now?</span>
+                <button class="guest-button" type="button" data-close-dialog="accountDialog">Continue as guest</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
